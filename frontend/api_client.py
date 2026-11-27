@@ -6,14 +6,25 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
-API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+
+
+def _normalize_api_base_url(value: str) -> str:
+    value = value.strip().rstrip("/")
+    if not value:
+        raise ValueError("API_BASE_URL must not be empty.")
+    if "://" not in value:
+        value = f"https://{value}"
+    return value
+
+
+API_BASE_URL = _normalize_api_base_url(os.getenv("API_BASE_URL", "http://127.0.0.1:8000"))
 
 
 class ApiError(Exception):
     """Raised with a user-readable message."""
 
 
-def _request(method: str, path: str, timeout: int = 15, **kwargs):
+def _request(method: str, path: str, timeout: int = 120, **kwargs):
     url = f"{API_BASE_URL}{path}"
     try:
         resp = requests.request(method, url, timeout=timeout, **kwargs)

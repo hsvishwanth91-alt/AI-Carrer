@@ -66,3 +66,17 @@ def test_placeholder_key_is_treated_as_unset(tmp_path):
     s = Settings(_env_file=None, openrouter_api_key="your_openrouter_key_here", database_path=tmp_path / "x.db")
     assert s.openrouter_api_key is None
     assert Settings(_env_file=None, openrouter_api_key='  "sk-or-abc"  ').openrouter_api_key == "sk-or-abc"
+
+
+def test_render_host_is_normalized_for_api_client():
+    from frontend.api_client import _normalize_api_base_url
+
+    assert _normalize_api_base_url("api.onrender.com") == "https://api.onrender.com"
+    assert _normalize_api_base_url("https://api.example.com/") == "https://api.example.com"
+
+
+def test_render_host_is_normalized_for_cors():
+    from backend.config import Settings
+
+    settings = Settings(_env_file=None, cors_allowed_origins="ui.onrender.com")
+    assert "https://ui.onrender.com" in settings.allowed_cors_origins

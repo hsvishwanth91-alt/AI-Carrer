@@ -16,7 +16,10 @@ services:
       - key: DATABASE_PATH
         value: /tmp/career_platform.db
       - key: CORS_ALLOWED_ORIGINS
-        sync: false
+        fromService:
+          type: web
+          name: ai-career-intelligence-ui
+          property: host
       - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENROUTER_MODEL
@@ -32,4 +35,7 @@ services:
     startCommand: streamlit run frontend/app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
     envVars:
       - key: API_BASE_URL
-        sync: false
+        fromService:
+          type: web
+          name: ai-career-intelligence-api
+          property: host

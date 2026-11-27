@@ -67,7 +67,14 @@ class Settings(BaseSettings):
     def allowed_cors_origins(self) -> list[str]:
         """Local UI origins plus explicitly configured production UI origins."""
         local = [f"http://localhost:{self.frontend_port}", f"http://127.0.0.1:{self.frontend_port}"]
-        extra = [origin.strip().rstrip("/") for origin in self.cors_allowed_origins.split(",") if origin.strip()]
+        extra = []
+        for value in self.cors_allowed_origins.split(","):
+            origin = value.strip().rstrip("/")
+            if not origin:
+                continue
+            if "://" not in origin:
+                origin = f"https://{origin}"
+            extra.append(origin)
         if "*" in extra:
             raise ValueError("CORS_ALLOWED_ORIGINS must name trusted origins; '*' is not allowed.")
         return list(dict.fromkeys([*local, *extra]))
