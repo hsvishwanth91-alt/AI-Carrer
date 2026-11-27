@@ -4,6 +4,13 @@ def test_health(client):
     assert r.json()["database_ok"] is True
 
 
+def test_api_root_has_useful_links(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert r.json()["docs"] == "/docs"
+    assert r.json()["health"] == "/api/health"
+
+
 def test_ai_status_never_leaks_key(client):
     body = client.get("/api/ai/status").json()
     assert body["configured"] is False

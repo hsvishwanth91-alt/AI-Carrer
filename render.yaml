@@ -1,11 +1,10 @@
-# Optional Render Blueprint: deploy API and Streamlit UI as separate services.
-# It is a deployment template only; no deployment is performed by this project.
-# Add OPENROUTER_API_KEY / GITHUB_TOKEN / CORS_ALLOWED_ORIGINS / API_BASE_URL as
-# secrets in the Render dashboard before use. A persistent disk is paid-only.
+# Render Blueprint for a free, disposable demo. The filesystem is ephemeral:
+# SQLite data may be lost when the API service restarts or redeploys.
 services:
   - type: web
     name: ai-career-intelligence-api
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
@@ -15,7 +14,7 @@ services:
       - key: BACKEND_HOST
         value: 0.0.0.0
       - key: DATABASE_PATH
-        value: /var/data/career_platform.db
+        value: /tmp/career_platform.db
       - key: CORS_ALLOWED_ORIGINS
         sync: false
       - key: OPENROUTER_API_KEY
@@ -24,14 +23,11 @@ services:
         value: openai/gpt-4o-mini
       - key: GITHUB_TOKEN
         sync: false
-    disk:
-      name: career-data
-      mountPath: /var/data
-      sizeGB: 1
 
   - type: web
     name: ai-career-intelligence-ui
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: streamlit run frontend/app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
     envVars:

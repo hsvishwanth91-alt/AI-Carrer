@@ -31,6 +31,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.ai_provider = None  # built lazily; tests may inject a fake
     app.state.rate_limiter = InMemoryRateLimiter(settings.rate_limit_requests, settings.rate_limit_window_seconds)
+
+    @app.get("/", include_in_schema=False)
+    async def root():
+        return {"service": settings.app_name, "docs": "/docs", "health": "/api/health"}
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_cors_origins,
