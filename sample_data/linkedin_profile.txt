@@ -1,0 +1,13 @@
+Asha Rao
+B.Tech student | Aspiring AI Engineer | Python, FastAPI, LLMs
+About
+I am a final-year computer science student building LLM and API projects. I built a retrieval augmented generation assistant over 200 documents using Python, FastAPI and FAISS, and I am looking for an AI engineering internship.
+Experience
+AI Intern, Example Labs
+Developed REST API endpoints in FastAPI and wrote 40 unit tests.
+Education
+B.Tech Computer Science, 2026
+Skills
+Python, FastAPI, SQL, Git, Docker, Machine Learning
+Projects
+RAG Study Assistant: built a retrieval augmented generation assistant answering questions from 200 documents.

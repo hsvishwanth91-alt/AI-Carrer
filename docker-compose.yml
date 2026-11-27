@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000", "8501:8501"]
+    env_file: .env            # OPENROUTER_API_KEY / GITHUB_TOKEN live here (git-ignored)
+    environment:
+      BACKEND_HOST: 0.0.0.0
+      API_BASE_URL: http://127.0.0.1:8000
+      DATABASE_PATH: /data/career_platform.db
+    volumes: ["career_data:/data"]
+volumes:
+  career_data:

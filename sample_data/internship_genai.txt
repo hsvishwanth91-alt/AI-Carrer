@@ -1,0 +1,7 @@
+GenAI Engineering Intern
+Requirements
+- Strong Python and REST APIs
+- Experience with LLMs, prompt engineering and RAG
+- Git
+Nice to have
+- Docker, AWS

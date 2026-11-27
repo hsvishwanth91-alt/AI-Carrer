@@ -1,0 +1,7 @@
+Python Developer Intern
+Requirements
+- Python and SQL
+- Git and Docker
+- Unit testing with pytest
+Responsibilities
+- Build and maintain internal APIs with FastAPI

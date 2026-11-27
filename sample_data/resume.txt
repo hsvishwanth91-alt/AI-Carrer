@@ -1,0 +1,28 @@
+Asha Rao
+asha.rao@example.com | github.com/asha-rao | linkedin.com/in/asha-rao
+
+Summary
+Final-year B.Tech student focused on AI engineering, building LLM applications and REST APIs with Python and FastAPI.
+
+Education
+B.Tech Computer Science and Engineering, 2026, CGPA 8.4
+
+Skills
+Languages: Python, SQL
+Frameworks: FastAPI, LangChain, scikit-learn
+Tools: Git, Docker, FAISS, Pytest
+
+Projects
+RAG Study Assistant | Python, FastAPI, FAISS
+- Built a retrieval augmented generation assistant that answers questions from 200 lecture documents to help students revise
+- Containerised with Docker and published at https://github.com/asha-rao/rag-assistant
+
+House Price Predictor
+- Trained scikit-learn regression models with cross-validation and reached 87% accuracy
+
+Experience
+AI Intern, Example Labs
+- Developed REST API endpoints in FastAPI and wrote 40 unit tests
+
+Certifications
+Deep Learning Specialization
