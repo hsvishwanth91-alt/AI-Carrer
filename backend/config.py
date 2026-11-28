@@ -72,11 +72,11 @@ class Settings(BaseSettings):
             origin = value.strip().rstrip("/")
             if not origin:
                 continue
+            if "*" in origin:
+                raise ValueError("CORS_ALLOWED_ORIGINS must name trusted origins; '*' is not allowed.")
             if "://" not in origin:
                 origin = f"https://{origin}"
             extra.append(origin)
-        if "*" in extra:
-            raise ValueError("CORS_ALLOWED_ORIGINS must name trusted origins; '*' is not allowed.")
         return list(dict.fromkeys([*local, *extra]))
 
 

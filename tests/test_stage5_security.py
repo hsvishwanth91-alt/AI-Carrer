@@ -53,16 +53,17 @@ def test_delete_all_data_requires_confirmation_and_removes_records(client, setti
 
 
 def test_wildcard_cors_configuration_is_rejected(settings):
-    unsafe = Settings(
-        _env_file=None,
-        database_path=settings.database_path,
-        upload_dir=settings.upload_dir,
-        log_dir=settings.log_dir,
-        cors_allowed_origins="*",
-    )
-    try:
-        create_app(unsafe)
-    except ValueError as exc:
-        assert "must name trusted origins" in str(exc)
-    else:  # pragma: no cover - assertion reads more clearly than pytest.raises here
-        raise AssertionError("Wildcard CORS must not be accepted")
+    for origin in ("*", "https://*", "https://*.example.com"):
+        unsafe = Settings(
+            _env_file=None,
+            database_path=settings.database_path,
+            upload_dir=settings.upload_dir,
+            log_dir=settings.log_dir,
+            cors_allowed_origins=origin,
+        )
+        try:
+            create_app(unsafe)
+        except ValueError as exc:
+            assert "must name trusted origins" in str(exc)
+        else:  # pragma: no cover - assertion reads more clearly than pytest.raises here
+            raise AssertionError(f"Wildcard CORS origin {origin!r} must not be accepted")
